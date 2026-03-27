@@ -135,6 +135,21 @@
 }
 
 /* Fullscreen: hide header+hero, board fills viewport */
+body.fullscreen-active {
+  background: #111;
+  overflow: hidden;
+}
+
+body.fullscreen-active .page-frame {
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  background: #111;
+  height: 100vh;
+  min-height: 100vh;
+  box-shadow: none;
+}
+
 .fullscreen-active .header,
 .fullscreen-active .hero {
   display: none;
@@ -144,4 +159,32 @@
   padding: 0;
   height: 100vh;
   align-items: center;
+}
+
+/* Exit fullscreen button — visible only in fullscreen-active mode */
+.fullscreen-exit-btn {
+  display: none;
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+body.fullscreen-active .fullscreen-exit-btn {
+  display: flex;
+}
+
+.fullscreen-exit-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.85);
 }

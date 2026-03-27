@@ -40,6 +40,18 @@ export class MessageRotator {
     this._resetAutoRotation();
   }
 
+  getCurrentLines() {
+    return (this.messages[this.currentIndex] || []).slice();
+  }
+
+  displayCustom(lines) {
+    // Update the current slot and display immediately
+    this.messages[this.currentIndex] = lines;
+    this.board.isTransitioning = false;
+    this.board.displayMessage(lines);
+    this._resetAutoRotation();
+  }
+
   _resetAutoRotation() {
     // Reset timer when user manually navigates
     if (this._timer) {

@@ -122,6 +122,15 @@
   .keyboard-hint {
     display: none;
   }
+
+  .edit-fab {
+    display: flex;
+  }
+}
+
+/* Show edit FAB in fullscreen-active mode on any device */
+body.fullscreen-active .edit-fab {
+  display: flex;
 }
 
 /* Fullscreen mode */
